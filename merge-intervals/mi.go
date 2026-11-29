@@ -49,3 +49,10 @@ func mergeIntervals(intervals [][]int) [][]int {
 
 // time : O(n log n) + O(n) = O(n log n)
 // space O(n)
+
+// in this question first we sort our slice array
+// create start and end pointer to the first element of the array
+// iterate from the second element
+// if overlapping then just update the end with max of both end
+// otherwise push the previous start and end in the result array
+// and update the start and end with the current element
