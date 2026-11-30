@@ -46,9 +46,44 @@ func insertInterval(intervals [][]int, newInterval []int) [][]int {
 	}
 
 	result = append(result, []int{start, end})
-
 	return result
 }
+
+// func insertInterval(intervals [][]int, newInterval []int) [][]int {
+// 	intervals = append(intervals, newInterval)
+
+// 	result := [][]int{}
+
+// 	if len(intervals) == 0 {
+// 		return result
+// 	}
+
+// 	sort.Slice(intervals, func(i, j int) bool {
+// 		return intervals[i][0] < intervals[j][0]
+// 	})
+
+// 	start := intervals[0][0]
+// 	end := intervals[0][1]
+
+// 	for i := 1; i < len(intervals); i++ {
+// 		s := intervals[i][0]
+// 		e := intervals[i][1]
+
+// 		if end >= s {
+// 			end = max(end, e)
+// 			continue
+// 		}
+
+// 		result = append(result, []int{start, end})
+
+// 		start = s
+// 		end = e
+// 	}
+
+// 	result = append(result, []int{start, end})
+
+// 	return result
+// }
 
 // time O(n log n)
 // space O(n)
