@@ -36,3 +36,6 @@ func overlapping(arr [][]int, n int) bool {
 
 	return false
 }
+
+// time O(n)
+// space O(1)
