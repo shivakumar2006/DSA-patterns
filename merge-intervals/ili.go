@@ -11,7 +11,7 @@ func main() {
 	fmt.Println(intervalIntersection(firstList, secondList))
 }
 
-func intervalIntersection(firstList [][]int, secondList [][]int) [][]int {
+func intervalIntersection(firstList, secondList [][]int) [][]int {
 	i := 0
 	j := 0
 
@@ -33,7 +33,7 @@ func intervalIntersection(firstList [][]int, secondList [][]int) [][]int {
 				e := min(end1, end2)
 				result = append(result, []int{s, e})
 			}
-		} else { // if start2 <= start1
+		} else {
 			if end2 >= start1 {
 				s := max(start1, start2)
 				e := min(end1, end2)
@@ -48,5 +48,44 @@ func intervalIntersection(firstList [][]int, secondList [][]int) [][]int {
 		}
 	}
 	return result
-} // time O(n + m)
+}
+
+// func intervalIntersection(firstList [][]int, secondList [][]int) [][]int {
+// 	i := 0
+// 	j := 0
+
+// 	result := [][]int{}
+
+// 	if len(firstList) == 0 || len(secondList) == 0 {
+// 		return result
+// 	}
+
+// 	for i < len(firstList) && j < len(secondList) {
+// 		start1 := firstList[i][0]
+// 		end1 := firstList[i][1]
+// 		start2 := secondList[j][0]
+// 		end2 := secondList[j][1]
+
+// 		if start1 <= start2 {
+// 			if end1 >= start2 {
+// 				s := max(start1, start2)
+// 				e := min(end1, end2)
+// 				result = append(result, []int{s, e})
+// 			}
+// 		} else { // if start2 <= start1
+// 			if end2 >= start1 {
+// 				s := max(start1, start2)
+// 				e := min(end1, end2)
+// 				result = append(result, []int{s, e})
+// 			}
+// 		}
+
+// 		if end1 <= end2 {
+// 			i++
+// 		} else {
+// 			j++
+// 		}
+// 	}
+// 	return result
+// } // time O(n + m)
 // space O(n + m) -> for storing result
