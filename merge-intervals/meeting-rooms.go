@@ -36,3 +36,6 @@ func meetingRooms(start []int, end []int) int {
 
 	return maxRooms
 }
+
+// time O(n log n) - sorting
+// space O(1) - if sorting is in place else O(n)
