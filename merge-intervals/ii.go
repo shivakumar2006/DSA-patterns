@@ -5,7 +5,6 @@ package main
 
 import (
 	"fmt"
-	"sort"
 )
 
 func main() {
@@ -23,31 +22,62 @@ func insertInterval(intervals [][]int, newInterval []int) [][]int {
 		return result
 	}
 
-	sort.Slice(intervals, func(i, j int) bool {
-		return intervals[i][0] < intervals[j][0]
-	})
-
-	start := intervals[0][0]
-	end := intervals[0][1]
+	start1 := intervals[0][0]
+	end1 := intervals[0][1]
 
 	for i := 1; i < len(intervals); i++ {
-		s := intervals[i][0]
-		e := intervals[i][1]
+		start2 := intervals[i][0]
+		end2 := intervals[i][1]
 
-		if end >= s {
-			end = max(end, e)
+		if end1 >= start2 {
+			end1 = max(end1, end2)
 			continue
 		}
 
-		result = append(result, []int{start, end})
+		result = append(result, []int{start1, end1})
 
-		start = s
-		end = e
+		start1 = start2
+		end1 = end2
 	}
 
-	result = append(result, []int{start, end})
+	result = append(result, []int{start1, end1})
 	return result
 }
+
+// func insertInterval(intervals [][]int, newInterval []int) [][]int {
+// 	intervals = append(intervals, newInterval)
+
+// 	result := [][]int{}
+
+// 	if len(intervals) == 0 {
+// 		return result
+// 	}
+
+// 	sort.Slice(intervals, func(i, j int) bool {
+// 		return intervals[i][0] < intervals[j][0]
+// 	})
+
+// 	start := intervals[0][0]
+// 	end := intervals[0][1]
+
+// 	for i := 1; i < len(intervals); i++ {
+// 		s := intervals[i][0]
+// 		e := intervals[i][1]
+
+// 		if end >= s {
+// 			end = max(end, e)
+// 			continue
+// 		}
+
+// 		result = append(result, []int{start, end})
+
+// 		start = s
+// 		end = e
+// 	}
+
+// 	result = append(result, []int{start, end})
+// 	return result
+// }
 
 // func insertInterval(intervals [][]int, newInterval []int) [][]int {
 // 	intervals = append(intervals, newInterval)
