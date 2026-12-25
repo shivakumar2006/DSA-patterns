@@ -18,7 +18,6 @@ func search(arr []int, target int) []int {
 	if first == -1 && last == -1 {
 		return []int{-1, -1}
 	}
-
 	return []int{first, last}
 } // time O(log n), space O(1)
 
